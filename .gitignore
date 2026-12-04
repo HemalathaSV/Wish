@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Exclude large raw root media duplicates (optimized & active media live in public/)
+/*.jpg
+/*.JPG
+/*.jpeg
+/*.m4a

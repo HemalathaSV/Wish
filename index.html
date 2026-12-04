@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fff6ee" />
+    <title>25th Anniversary</title>
+  </head>
+  <body class="is-locked">
+    <!-- Fixed WebGL backdrop (purely visual; all Kannada/English text stays in HTML/CSS overlays) -->
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <!-- Lightweight golden/crimson sparkle cursor/touch trail -->
+    <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal top hairline scroll progress -->
+    <div id="scroll-progress-track" class="scroll-progress-track is-hidden" aria-hidden="true">
+      <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+    </div>
+
+    <!-- Loading Screen: Golden-crimson heart fills up as fonts & initial assets settle -->
+    <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+      <div class="loading-inner">
+        <div class="heart-loader" aria-hidden="true">
+          <svg viewBox="0 0 120 110" class="heart-svg">
+            <defs>
+              <linearGradient id="goldHeartGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9e0b1a" />
+                <stop offset="55%" stop-color="#d9162b" />
+                <stop offset="100%" stop-color="#ff6b2b" />
+              </linearGradient>
+              <clipPath id="heartFillClip">
+                <rect id="heart-fill-rect" x="0" y="110" width="120" height="110" />
+              </clipPath>
+            </defs>
+            <path
+              class="heart-outline"
+              d="M60 99C58 97.4 12 66.8 12 36.5C12 20.8 24.4 9 39.2 9C48.2 9 56.1 13.7 60 20.6C63.9 13.7 71.8 9 80.8 9C95.6 9 108 20.8 108 36.5C108 66.8 62 97.4 60 99Z"
+            />
+            <path
+              class="heart-fill"
+              clip-path="url(#heartFillClip)"
+              fill="url(#goldHeartGrad)"
+              d="M60 99C58 97.4 12 66.8 12 36.5C12 20.8 24.4 9 39.2 9C48.2 9 56.1 13.7 60 20.6C63.9 13.7 71.8 9 80.8 9C95.6 9 108 20.8 108 36.5C108 66.8 62 97.4 60 99Z"
+            />
+          </svg>
+        </div>
+        <p id="loading-label" class="loading-label">Preparing your surprise…</p>
+      </div>
+    </div>
+
+    <!-- Locked Entry Gate: Gift Box + Tap to Unlock -->
+    <section id="entry-gate" class="entry-gate" aria-label="Anniversary Gift Entrance">
+      <div class="gate-card">
+        <button
+          id="gift-box-trigger"
+          class="gift-box-wrap"
+          type="button"
+          aria-label="Open anniversary gift"
+        >
+          <span class="gift-aura" aria-hidden="true"></span>
+          <span class="gift-box" aria-hidden="true">
+            <span class="gift-lid">
+              <span class="gift-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </span>
+              <span class="gift-lid-ribbon"></span>
+            </span>
+            <span class="gift-base">
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-seal">25</span>
+            </span>
+          </span>
+        </button>
+
+        <div class="gate-copy">
+          <h1 id="gate-kannada" class="kannada-headline" lang="kn"></h1>
+          <p id="gate-english" class="english-meaning" lang="en"></p>
+        </div>
+
+        <button id="open-gift-btn" class="open-btn" type="button">
+          <span id="open-btn-label">Open</span>
+        </button>
+
+        <p class="gate-audio-hint" lang="en">
+          <span class="music-dot" aria-hidden="true"></span>
+          Tap to unlock &amp; play <em>Adey Bhoomi Adey Bhanu</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Clean, icon-only circular Mute / Unmute Audio Toggle -->
+    <div id="audio-control" class="audio-control is-hidden">
+      <button
+        id="mute-toggle-btn"
+        class="mute-icon-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Mute background music (Adey Bhoomi Adey Bhanu)"
+        title="Mute / Unmute music"
+      >
+        <span class="audio-icon" aria-hidden="true">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- Unlocked Full 3D Scroll Portfolio Journey -->
+    <main id="journey-container" class="journey-container is-hidden" aria-hidden="true">
+      <!-- 0. Full-Viewport 3D Entry Portrait Showcase (VP emblem hidden here so portrait stays clean) -->
+      <section id="entry-showcase" class="entry-showcase" aria-label="25th Anniversary Portrait">
+        <header id="entry-floating-header" class="entry-floating-header">
+          <p class="hero-3d-kicker" lang="en">Happy 25th Anniversary</p>
+          <h2 class="hero-3d-names" lang="en">Vishwanath &amp; Pushpa</h2>
+        </header>
+
+        <div id="entry-photo-frame" class="entry-photo-fallback" aria-hidden="true">
+          <div class="entry-photo-3d-inner">
+            <img
+              id="entry-photo-img"
+              alt="Vishwanath and Pushpa — 25th Anniversary Portrait"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Gift Surprise Thank-You + Live Anniversary Counters -->
+      <section id="journey-welcome" class="story-band welcome-band" aria-labelledby="welcome-couple">
+        <div class="sky-peek" aria-hidden="true"></div>
+        <div class="welcome-panel">
+          <p id="welcome-date" class="eyebrow" lang="en"></p>
+          <h2 id="welcome-couple" class="couple-title" lang="en"></h2>
+
+          <div class="milestone-counters" aria-label="Anniversary milestones">
+            <div class="counter-pill">
+              <span id="counter-marriage" class="counter-number">0</span>
+              <span class="counter-meta">
+                <span class="counter-label">Years of Marriage</span>
+                <span id="counter-marriage-since" class="counter-since"></span>
+              </span>
+            </div>
+            <div class="counter-pill">
+              <span id="counter-love" class="counter-number">0</span>
+              <span class="counter-meta">
+                <span class="counter-label">Years of Love</span>
+                <span id="counter-love-since" class="counter-since"></span>
+              </span>
+            </div>
+          </div>
+
+          <h3 id="prologue-title" class="prologue-title" lang="en"></h3>
+          <p id="prologue-caption" class="section-caption" lang="en"></p>
+        </div>
+      </section>
+
+      <!-- 2. School Days Love Story (Two Stars -> Heart Union) -->
+      <section id="chapter-stars-union" class="stars-union-section" aria-labelledby="school-title">
+        <div class="sticky-stage">
+          <div class="sky-spacer sky-spacer-tall" aria-hidden="true"></div>
+
+          <div id="stars-drift-caption" class="drift-whisper">
+            <p class="eyebrow" lang="en">Two Stars, One Orbit</p>
+            <p class="drift-text" lang="en">Across the sky, two lights begin to find each other.</p>
+          </div>
+
+          <article id="school-story-card" class="chapter-card">
+            <div class="chapter-card-body">
+              <p id="school-year" class="eyebrow" lang="en"></p>
+              <h3 id="school-title" class="section-title" lang="en"></h3>
+              <p id="school-caption" class="section-caption" lang="en"></p>
+
+              <div class="chapter-kannada-block">
+                <p id="school-kannada" class="kannada-line" lang="kn"></p>
+                <p id="school-kannada-en" class="english-meaning" lang="en"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="milestone-photo-section" aria-label="School days photographs">
+        <div id="photo-slot-school" class="milestone-photo-reveal"></div>
+      </section>
+
+      <!-- 3. The Small Fight -> Friendship & Love -->
+      <section id="chapter-college" class="story-band" aria-labelledby="college-title">
+        <div class="sky-peek" aria-hidden="true"></div>
+        <article class="chapter-card is-reveal-card">
+          <div class="chapter-card-body">
+            <p id="college-year" class="eyebrow" lang="en"></p>
+            <h3 id="college-title" class="section-title" lang="en"></h3>
+            <p id="college-caption" class="section-caption" lang="en"></p>
+          </div>
+        </article>
+        <div id="photo-slot-college" class="milestone-photo-reveal"></div>
+      </section>
+
+      <!-- 4. Parents' Marriage (5 December 2001 — Petals & Fireworks) -->
+      <section id="chapter-wedding" class="story-band" aria-labelledby="wedding-title">
+        <div class="sky-peek" aria-hidden="true"></div>
+        <article class="chapter-card is-reveal-card">
+          <div class="chapter-card-body">
+            <div class="wedding-crest" aria-label="25 Years of Marriage">25</div>
+            <p id="wedding-year" class="eyebrow" lang="en"></p>
+            <h3 id="wedding-title" class="section-title" lang="en"></h3>
+            <p id="wedding-caption" class="section-caption" lang="en"></p>
+
+            <div class="chapter-kannada-block">
+              <p id="wedding-kannada" class="kannada-line kannada-verse" lang="kn"></p>
+              <p id="wedding-kannada-en" class="english-meaning" lang="en"></p>
+            </div>
+          </div>
+        </article>
+        <div id="photo-slot-wedding" class="milestone-photo-reveal"></div>
+      </section>
+
+      <!-- 5. Quiet Spiritual Blessing (Glowing Deepa & Rising Petals) -->
+      <section id="chapter-blessing" class="blessing-band" aria-labelledby="blessing-title">
+        <div class="sticky-stage blessing-stage">
+          <div class="sky-spacer sky-spacer-tall" aria-hidden="true"></div>
+          <article class="chapter-card is-reveal-card blessing-card">
+            <div class="chapter-card-body">
+              <p id="blessing-year" class="eyebrow" lang="en"></p>
+              <h3 id="blessing-title" class="section-title" lang="en"></h3>
+              <p id="blessing-caption" class="section-caption" lang="en"></p>
+
+              <div class="chapter-kannada-block">
+                <p id="blessing-kannada" class="kannada-line" lang="kn"></p>
+                <p id="blessing-kannada-en" class="english-meaning" lang="en"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div id="photo-slot-blessing" class="milestone-photo-reveal is-hidden"></div>
+      </section>
+
+      <!-- 6. Milestone 4 Stage: 3D Dream Home Rising Across Family Chapters -->
+      <div id="milestone4-stage" class="milestone4-stage">
+        <div class="dream-home-backdrop-spacer" aria-hidden="true"></div>
+
+        <!-- 6a. Brother Born 2003 (Likith) -->
+        <section id="chapter-brother2003" class="story-band" aria-labelledby="brother2003-title">
+          <div class="sky-peek" aria-hidden="true"></div>
+          <article class="chapter-card is-reveal-card">
+            <div class="chapter-card-body">
+              <p id="brother2003-year" class="eyebrow" lang="en"></p>
+              <h3 id="brother2003-title" class="section-title" lang="en"></h3>
+              <p id="brother2003-caption" class="section-caption" lang="en"></p>
+            </div>
+          </article>
+          <div id="photo-slot-brother2003" class="milestone-photo-reveal"></div>
+        </section>
+
+        <!-- 6b. Surabhi Born 2006 -->
+        <section id="chapter-surabhi2006" class="story-band" aria-labelledby="surabhi2006-title">
+          <div class="sky-peek" aria-hidden="true"></div>
+          <article class="chapter-card is-reveal-card">
+            <div class="chapter-card-body">
+              <p id="surabhi2006-year" class="eyebrow" lang="en"></p>
+              <h3 id="surabhi2006-title" class="section-title" lang="en"></h3>
+              <p id="surabhi2006-caption" class="section-caption" lang="en"></p>
+            </div>
+          </article>
+          <div id="photo-slot-surabhi2006" class="milestone-photo-reveal"></div>
+        </section>
+
+        <!-- 6c. Group Family Photo -->
+        <section id="chapter-family-group" class="story-band" aria-labelledby="family-group-title">
+          <div class="sky-peek" aria-hidden="true"></div>
+          <article class="chapter-card is-reveal-card">
+            <div class="chapter-card-body">
+              <p id="family-group-year" class="eyebrow" lang="en"></p>
+              <h3 id="family-group-title" class="section-title" lang="en"></h3>
+              <p id="family-group-caption" class="section-caption" lang="en"></p>
+
+              <div class="chapter-kannada-block">
+                <p id="family-group-kannada" class="kannada-line" lang="kn"></p>
+                <p id="family-group-kannada-en" class="english-meaning" lang="en"></p>
+              </div>
+            </div>
+          </article>
+          <div id="photo-slot-family-group" class="milestone-photo-reveal"></div>
+        </section>
+
+        <!-- 6d. Dream Home Constructed (2019) -->
+        <section id="chapter-home" class="story-band" aria-labelledby="home-title">
+          <div class="sky-peek sky-peek-tall" aria-hidden="true"></div>
+          <article class="chapter-card is-reveal-card">
+            <div class="chapter-card-body">
+              <p id="home-year" class="eyebrow" lang="en"></p>
+              <h3 id="home-title" class="section-title" lang="en"></h3>
+              <p id="home-caption" class="section-caption" lang="en"></p>
+
+              <div class="chapter-kannada-block">
+                <p id="home-kannada" class="kannada-line" lang="kn"></p>
+                <p id="home-kannada-en" class="english-meaning" lang="en"></p>
+              </div>
+            </div>
+          </article>
+          <div id="photo-slot-home" class="milestone-photo-reveal"></div>
+        </section>
+
+        <!-- 6e. Marriage Photos & Family Milestones -->
+        <section id="chapter-marriage-moments" class="story-band" aria-labelledby="marriage-moments-title">
+          <div class="sky-peek" aria-hidden="true"></div>
+          <article class="chapter-card is-reveal-card">
+            <div class="chapter-card-body">
+              <p id="marriage-moments-year" class="eyebrow" lang="en"></p>
+              <h3 id="marriage-moments-title" class="section-title" lang="en"></h3>
+              <p id="marriage-moments-caption" class="section-caption" lang="en"></p>
+
+              <div class="chapter-kannada-block">
+                <p id="marriage-moments-kannada" class="kannada-line" lang="kn"></p>
+                <p id="marriage-moments-kannada-en" class="english-meaning" lang="en"></p>
+              </div>
+            </div>
+          </article>
+          <div id="photo-slot-marriage-moments" class="milestone-photo-reveal"></div>
+        </section>
+      </div>
+
+      <!-- 7. Milestone 5: 2-Paragraph Letter + 2 Couple Photos + Finale with Parents' Photos -->
+      <div id="milestone5-stage" class="milestone5-stage">
+        <section id="chapter-letter" class="story-band letter-band" aria-labelledby="letter-title">
+          <div class="letter-container">
+            <header class="letter-header">
+              <p id="letter-subtitle" class="eyebrow" lang="en"></p>
+              <h2 id="letter-title" class="section-title" lang="en"></h2>
+            </header>
+
+            <div id="letter-paragraphs" class="letter-paragraphs"></div>
+
+            <footer class="letter-signature">
+              <p id="letter-sign-kn" class="kannada-line" lang="kn"></p>
+              <p id="letter-sign-en" class="english-meaning" lang="en"></p>
+            </footer>
+          </div>
+          <div id="photo-slot-letter" class="milestone-photo-reveal"></div>
+        </section>
+
+        <section id="chapter-finale" class="story-band finale-band" aria-labelledby="finale-names">
+          <div class="sky-peek" aria-hidden="true"></div>
+          <div class="finale-panel">
+            <p class="eyebrow" lang="en">Happy 25th Anniversary</p>
+            <h2 id="finale-names" class="couple-title" lang="en"></h2>
+
+            <div class="finale-blessings">
+              <p id="finale-en-para" class="finale-paragraph-en" lang="en"></p>
+              <p id="finale-kn-para" class="finale-paragraph-kn" lang="kn"></p>
+            </div>
+
+            <div class="finale-signature">
+              <p id="finale-signed-kn" class="kannada-line" lang="kn"></p>
+              <p id="finale-signed-en" class="english-meaning" lang="en"></p>
+            </div>
+
+            <button id="replay-btn" class="open-btn replay-btn" type="button">
+              <span id="replay-btn-label">Replay Our Story</span>
+            </button>
+          </div>
+          <div id="photo-slot-finale" class="milestone-photo-reveal"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
