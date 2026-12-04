@@ -1,9 +1,8 @@
-import { mountSpatialPhotoStage } from '../components/spatialPhotoStage.js';
-
 /**
- * Safe media path resolution and 3D spatial photo stage builder.
- * Handles spaces in filenames, missing files, and hides empty/failed slots cleanly
- * with zero broken image boxes or layout jumps.
+ * Safe media path resolution and clean responsive milestone photo renderer.
+ * Handles spaces in filenames, filters out empty (`""`) paths, hides failed
+ * images cleanly without broken boxes or layout jumps, and renders simple
+ * uncropped photo frames with zero overlays.
  */
 export function resolveAssetUrl(path) {
   if (!path || typeof path !== 'string') return '';
@@ -54,8 +53,8 @@ export function loadImageSafe(imgEl, rawPath, { onLoaded, onError } = {}) {
 }
 
 /**
- * Renders a 3D spatial photo stage right after a milestone's story beat.
- * Supports single or multiple photos from content.js and cleanly hides any empty or failed slot.
+ * Renders milestone photo slot(s) cleanly in a simple responsive grid.
+ * Hides empty (`src: ""`) or failed-to-load images cleanly with no layout gaps.
  */
 export function renderMilestonePhotos(containerEl, photos = [], { altPrefix = 'Family memory', label = 'Memories' } = {}) {
   if (!containerEl) return null;
@@ -72,52 +71,54 @@ export function renderMilestonePhotos(containerEl, photos = [], { altPrefix = 'F
 
   containerEl.classList.remove('is-hidden');
 
-  const cards = validPaths.map((rawPath, index) => {
+  const grid = document.createElement('div');
+  grid.className = validPaths.length === 1 ? 'milestone-photo-grid is-single' : 'milestone-photo-grid is-multi';
+  grid.setAttribute('role', 'region');
+  grid.setAttribute('aria-label', label);
+
+  const activeCards = new Set();
+
+  const items = validPaths.map((rawPath, index) => {
     const figure = document.createElement('figure');
     figure.className = 'milestone-photo-card';
 
-    const inner = document.createElement('div');
-    inner.className = 'photo-card-3d-inner';
+    const frame = document.createElement('div');
+    frame.className = 'milestone-photo-frame';
 
     const img = document.createElement('img');
     img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = `${altPrefix} ${validPaths.length > 1 ? index + 1 : ''}`.trim();
 
-    const glint = document.createElement('span');
-    glint.className = 'photo-card-glint';
-    glint.setAttribute('aria-hidden', 'true');
+    frame.appendChild(img);
+    figure.appendChild(frame);
+    grid.appendChild(figure);
+    activeCards.add(figure);
 
-    inner.appendChild(img);
-    inner.appendChild(glint);
-    figure.appendChild(inner);
     return { figure, img, rawPath };
   });
 
-  const stageApi = mountSpatialPhotoStage(
-    containerEl,
-    cards.map((c) => c.figure),
-    { label }
-  );
+  containerEl.appendChild(grid);
 
-  if (stageApi) {
-    containerEl._spatialStage = stageApi;
-  }
-
-  cards.forEach(({ figure, img, rawPath }) => {
+  items.forEach(({ figure, img, rawPath }) => {
     loadImageSafe(img, rawPath, {
       onLoaded: () => {
         figure.classList.add('is-loaded');
       },
       onError: () => {
-        if (stageApi) {
-          stageApi.removeCard(figure);
-        } else {
-          figure.remove();
+        activeCards.delete(figure);
+        figure.remove();
+
+        if (activeCards.size === 0) {
+          grid.remove();
+          containerEl.classList.add('is-hidden');
+        } else if (activeCards.size === 1) {
+          grid.classList.remove('is-multi');
+          grid.classList.add('is-single');
         }
       }
     });
   });
 
-  return stageApi;
+  return grid;
 }

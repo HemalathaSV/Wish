@@ -9,7 +9,7 @@ import { renderMilestonePhotos, loadImageSafe } from './utils/mediaLoader.js';
 import {
   animateHeroTitle3D,
   animateEntryShowcase3D,
-  initMilestonePhoto3D
+  initPhotoScaleReveal
 } from './effects/photo3D.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,6 +47,7 @@ const dom = {
   counterLoveSince: document.getElementById('counter-love-since'),
   prologueTitle: document.getElementById('prologue-title'),
   prologueCaption: document.getElementById('prologue-caption'),
+  photoSlotPrologue: document.getElementById('photo-slot-prologue'),
 
   // School
   starsDriftCaption: document.getElementById('stars-drift-caption'),
@@ -116,13 +117,7 @@ const dom = {
   marriageMomentsKannadaEn: document.getElementById('marriage-moments-kannada-en'),
   photoSlotMarriageMoments: document.getElementById('photo-slot-marriage-moments'),
 
-  // Letter & Finale
-  letterSubtitle: document.getElementById('letter-subtitle'),
-  letterTitle: document.getElementById('letter-title'),
-  letterParagraphs: document.getElementById('letter-paragraphs'),
-  letterSignKn: document.getElementById('letter-sign-kn'),
-  letterSignEn: document.getElementById('letter-sign-en'),
-  photoSlotLetter: document.getElementById('photo-slot-letter'),
+  // Finale
   finaleNames: document.getElementById('finale-names'),
   finaleEnPara: document.getElementById('finale-en-para'),
   finaleKnPara: document.getElementById('finale-kn-para'),
@@ -174,6 +169,9 @@ function populateFromContent() {
   const prologue = getChapter('prologue');
   dom.prologueTitle.textContent = prologue.title || '';
   dom.prologueCaption.textContent = prologue.caption || '';
+  renderMilestonePhotos(dom.photoSlotPrologue, prologue.photos, {
+    altPrefix: 'Thank-you portrait'
+  });
 
   const school = getChapter('school');
   dom.schoolYear.textContent = school.year || '';
@@ -259,36 +257,7 @@ function populateFromContent() {
     altPrefix: 'Family wedding celebration'
   });
 
-  // Letter (2 paragraphs: 1 English, 1 Kannada, signed by Likith & Surabhi)
-  dom.letterSubtitle.textContent = content.letter.subtitle || '';
-  dom.letterTitle.textContent = content.letter.title || '';
-  dom.letterParagraphs.innerHTML = '';
-
-  const enCard = document.createElement('div');
-  enCard.className = 'letter-paragraph-card';
-  const enEl = document.createElement('p');
-  enEl.className = 'letter-en-main';
-  enEl.setAttribute('lang', 'en');
-  enEl.textContent = content.letter.englishParagraph;
-  enCard.appendChild(enEl);
-  dom.letterParagraphs.appendChild(enCard);
-
-  const knCard = document.createElement('div');
-  knCard.className = 'letter-paragraph-card';
-  const knEl = document.createElement('p');
-  knEl.className = 'letter-kn-main';
-  knEl.setAttribute('lang', 'kn');
-  knEl.textContent = content.letter.kannadaParagraph;
-  knCard.appendChild(knEl);
-  dom.letterParagraphs.appendChild(knCard);
-
-  dom.letterSignKn.textContent = content.letter.signature.kn;
-  dom.letterSignEn.textContent = content.letter.signature.en;
-  renderMilestonePhotos(dom.photoSlotLetter, content.letter.photos, {
-    altPrefix: 'Amma and Appa portrait'
-  });
-
-  // Finale (Parents' photos + 2 paragraphs signed by Brother & Surabhi)
+  // Finale (Parents' photos + 2 paragraphs only: 1 English, 1 Kannada, signed by Likith & Surabhi)
   dom.finaleNames.textContent = content.finale.namesLine;
   dom.finaleEnPara.textContent = content.finale.englishParagraph;
   dom.finaleKnPara.textContent = content.finale.kannadaParagraph;
@@ -576,12 +545,12 @@ function initScrollTimelines(backdrop) {
       });
     });
 
-    gsap.utils.toArray('.letter-paragraph-card').forEach((para, idx) => {
+    gsap.utils.toArray('.finale-blessings > p').forEach((para, idx) => {
       gsap.from(para, {
         y: 22,
         opacity: 0,
         duration: 0.75,
-        delay: idx * 0.12,
+        delay: idx * 0.14,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: para,
@@ -591,7 +560,7 @@ function initScrollTimelines(backdrop) {
       });
     });
   } else {
-    gsap.utils.toArray('.is-reveal-card, .letter-paragraph-card').forEach((el) => {
+    gsap.utils.toArray('.is-reveal-card, .finale-blessings > p').forEach((el) => {
       gsap.from(el, {
         opacity: 0,
         duration: 0.45,
@@ -604,7 +573,7 @@ function initScrollTimelines(backdrop) {
     });
   }
 
-  initMilestonePhoto3D(reducedMotion);
+  initPhotoScaleReveal(reducedMotion);
   ScrollTrigger.refresh();
 }
 

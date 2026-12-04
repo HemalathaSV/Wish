@@ -37,10 +37,9 @@ export function createFinaleChapter({ starTexture, isSmallScreen, reducedMotion 
     if (!group.visible) return;
 
     const spreadScale = Math.min(1, Math.max(0.58, aspect * 0.8));
-    // Keep the letter calm at first, then burst into celebration during the Finale
-    const finaleIntensity = Math.max(0, Math.min(1, (progress - 0.35) / 0.45));
+    const finaleIntensity = Math.max(0.25, Math.min(1, progress * 1.35));
 
-    petals.update(dt, elapsed, visibilityWeight * (0.18 + 0.82 * finaleIntensity));
+    petals.update(dt, elapsed, visibilityWeight * finaleIntensity);
     fireworks.update(elapsed, visibilityWeight * finaleIntensity, spreadScale);
   }
 

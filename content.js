@@ -24,9 +24,12 @@ export const content = {
     {
       id: "prologue",
       title: "30 Years. One Story.",
-      year: "Gift Surprise",
-      caption: "Vishwanath and Pushpa: a love that began long before the wedding, and a thank-you from your children for every smile along the way.",
-      photos: []
+      year: "Gift Surprise • Thank You",
+      caption: "Vishwanath and Pushpa: a love that began long before the wedding, and a heartfelt thank-you from your children for every smile along the way.",
+      photos: [
+        "./thank-you-1.jpg",
+        "./thank-you-2.jpg"
+      ]
     },
     {
       id: "school",
@@ -35,25 +38,25 @@ export const content = {
       caption: "Pushpa was in 8th standard. Vishwanath was ten years older. What started quietly in those school days grew into a lifelong promise.",
       kannada: "ಸುಖದಲ್ಲೂ ದುಃಖದಲ್ಲೂ ನಿನ್ನ ಜೊತೆ",
       kannadaMeaning: "With you in joy and in sorrow",
-      photos: ["/photos/IMG_20261202_201052.jpg"]
+      photos: ["./school-days.jpg"]
     },
     {
       id: "college",
-      title: "It Began With a Small Fight",
+      title: "The Small Fight",
       year: "From fights to forever",
       caption: "A small fight was all it took—the teasing turned into friendship, and the friendship blossomed into deep, steady love.",
-      photos: ["/photos/IMG_20261202_201138.jpg"]
+      photos: ["./the-fight.jpg"]
     },
     {
       id: "wedding",
-      title: "Two Families Said Yes",
+      title: "Parents' Marriage",
       year: "5 December 2001",
       caption: "Both families accepted, and a love that had grown for five years became a sacred marriage.",
       kannada: "ಮಾಂಗಲ್ಯಂ ತಂತುನಾನೇನ ಮಮ ಜೀವನಹೇತುನಾ | ಕಂಠೇ ಬಧ್ನಾಮಿ ಸುಭಗೇ ತ್ವಂ ಜೀವ ಶರದಃ ಶತಮ್ ॥",
       kannadaMeaning: "With this sacred thread, the essence of my life, may we walk together for a hundred years.",
       photos: [
-        "/photos/IMG_20261202_201205.jpg",
-        "/photos/IMG_20261202_201344.jpg"
+        "./parents-marriage-1.jpg",
+        "./parents-marriage-2.jpg"
       ]
     },
     {
@@ -67,83 +70,65 @@ export const content = {
     },
     {
       id: "brother2003",
-      title: "Brother Born — 2003",
+      title: "Likith Born — 2003",
       year: "2003 • Likith",
       caption: "In 2003, Likith arrived—bringing their first little footsteps, laughter, and a brand new joy to their home.",
-      photos: [
-        "/photos/IMG_20261202_201525.jpg"
-      ]
+      photos: ["./brother-2003.jpg"]
     },
     {
       id: "surabhi2006",
       title: "Surabhi Born — 2006",
       year: "2006 • Surabhi",
       caption: "In 2006, Surabhi completed their little world—making the house fuller, louder, and overflowing with love.",
-      photos: [
-        "/photos/IMG_20261202_201632.jpg",
-        "/photos/IMG_20261202_201637.jpg"
-      ]
+      photos: ["./me-2006.jpg"]
     },
     {
       id: "familyGroup",
-      title: "Growing Together",
-      year: "Our Family",
-      caption: "Four hearts under one roof—every photo holding years of care, patience, and togetherness.",
+      title: "Our Family Together",
+      year: "Group Family Photo",
+      caption: "Four hearts under one roof—every photo holding years of care, sacrifice, patience, and togetherness.",
       kannada: "ನಿಮ್ಮ ತ್ಯಾಗಕ್ಕೆ ನಮ್ಮ ನಮನ",
       kannadaMeaning: "Our salute to your sacrifice",
-      photos: [
-        "/photos/IMG_20261202_201714.jpg",
-        "/photos/1724510699137.jpg"
-      ]
+      photos: ["./family-group.jpg"]
     },
     {
       id: "home",
-      title: "Our Dream Home",
+      title: "Dream Home Constructed",
       year: "2019 • Brick by Brick",
       caption: "They struggled and sacrificed so much to construct their dream home in 2019, turning every brick into warmth and shelter.",
       kannada: "ನೀವು ಕಟ್ಟಿದ್ದು ಮನೆಯನ್ನಷ್ಟೇ ಅಲ್ಲ, ಪ್ರೀತಿಯ ಲೋಕವನ್ನು",
       kannadaMeaning: "You built not just a house, but a world of love",
-      photos: ["/photos/VIN_4220.JPG"]
+      photos: [
+        "./dream-home-1.jpg"
+      ]
     },
     {
       id: "marriageMoments",
-      title: "A Celebration of Family",
-      year: "Marriage & Milestones",
+      title: "My Marriage Moments",
+      year: "Family Celebration",
       caption: "Standing proudly together as our family celebrated life's biggest wedding moments—built on everything you gave us.",
       kannada: "ನೀವು ಒಬ್ಬರಿಗೊಬ್ಬರು ಆಸರೆಯಾಗಿ ನಿಂತಿದ್ದೀರಿ",
       kannadaMeaning: "You stood as each other's support",
-      photos: ["/photos/DSC_1106.JPG"]
+      photos: [
+        "./my-marriage-1.jpg",
+        "./my-marriage-2.jpg"
+      ]
     }
   ],
-
-  letter: {
-    title: "From Likith & Surabhi",
-    subtitle: "For Appa & Amma",
-    englishParagraph: "Dear Amma and Appa, we cannot find the words to describe your love. You set aside so many of your own dreams for us, worked hard to build our dream home, and stood behind us in every way. Sometimes we were harsh with you, and still you never lost your patience—we are sorry, and thank you from the bottom of our hearts. 25 years of marriage and 30 years of love—be proud of yourselves; being your children is our greatest blessing.",
-    kannadaParagraph: "ಪ್ರೀತಿಯ ಅಮ್ಮ, ಅಪ್ಪ, ನಿಮ್ಮ ಪ್ರೀತಿಯನ್ನು ವರ್ಣಿಸಲು ನಮಗೆ ಮಾತುಗಳೇ ಸಿಗುತ್ತಿಲ್ಲ. ನಮ್ಮ ಒಳ್ಳೆಯದಕ್ಕಾಗಿ ನೀವು ಎಷ್ಟೋ ಕನಸುಗಳನ್ನು ಬದಿಗಿಟ್ಟಿರಿ, ಕಷ್ಟಪಟ್ಟು ನಮ್ಮ ಕನಸಿನ ಮನೆಯನ್ನು ಕಟ್ಟಿದಿರಿ ಮತ್ತು ಎಲ್ಲ ರೀತಿಯಲ್ಲೂ ನಮ್ಮ ಬೆನ್ನೆಲುಬಾಗಿ ನಿಂತಿರಿ. ನಾವು ಕೆಲವೊಮ್ಮೆ ನಿಮ್ಮೊಂದಿಗೆ ಕಠಿಣವಾಗಿ ನಡೆದುಕೊಂಡಿದ್ದೇವೆ, ಆದರೂ ನೀವು ಎಂದಿಗೂ ತಾಳ್ಮೆ ಕಳೆದುಕೊಳ್ಳಲಿಲ್ಲ—ಕ್ಷಮಿಸಿ, ಮತ್ತು ಹೃದಯಪೂರ್ವಕ ಧನ್ಯವಾದಗಳು. ೨೫ ವರ್ಷಗಳ ದಾಂಪತ್ಯ, ೩೦ ವರ್ಷಗಳ ಪ್ರೀತಿ—ನಿಮ್ಮ ಬಗ್ಗೆ ನೀವೇ ಹೆಮ್ಮೆ ಪಡಿ; ನಿಮ್ಮ ಮಕ್ಕಳಾಗಿರುವುದೇ ನಮ್ಮ ಭಾಗ್ಯ.",
-    photos: [
-      "/photos/IMG_20240727_200150647.jpg",
-      "/photos/IMG_20240727_200207551.jpg"
-    ],
-    signature: {
-      kn: "ನಿಮ್ಮ ಪ್ರೀತಿಯ ಮಕ್ಕಳು, ಲಿಖಿತ್ ಮತ್ತು ಸುರಭಿ",
-      en: "With all our love, Likith & Surabhi"
-    }
-  },
 
   finale: {
     namesLine: "Vishwanath & Pushpa",
     photos: [
-      "/photos/DSC_0149.JPG",
-      "/photos/DSC_0158.JPG",
-      "/photos/DSC_1583.JPG",
-      "/photos/DSC_1590.JPG",
-      "/photos/IMG-20240726-WA0064.jpg"
+      "./parents-together-1.jpg",
+      "./photos/DSC_0158.JPG",
+      "./parents-together-2.jpg",
+      "./photos/DSC_1590.JPG",
+      "./photos/IMG-20240726-WA0064.jpg"
     ],
-    englishParagraph: "Twenty-five years of marriage and thirty years of love—thank you for every quiet sacrifice, every warm meal, and every steady hand that carried us here. Be proud of the life and home you built together.",
-    kannadaParagraph: "ನಿಮ್ಮ ಬಗ್ಗೆ ನೀವೇ ಹೆಮ್ಮೆ ಪಡಿ. ನಿಮ್ಮ ತ್ಯಾಗ, ಪ್ರೀತಿ ಮತ್ತು ಸಹನೆಯಿಂದಲೇ ನಮ್ಮ ಬದುಕು ಬೆಳಗಿದೆ. ನೂರು ವರ್ಷ ಸುಖವಾಗಿ ಬಾಳಿ.",
+    englishParagraph: "Dear Amma and Appa, twenty-five years of marriage and thirty years of love—thank you for setting aside so many of your own dreams to build ours, for our dream home, and for never losing patience even when we were harsh. Everything we are today is because of your love and sacrifice; be proud of yourselves always.",
+    kannadaParagraph: "ಪ್ರೀತಿಯ ಅಮ್ಮ, ಅಪ್ಪ, ನಿಮ್ಮ ಪ್ರೀತಿ ಮತ್ತು ತ್ಯಾಗಕ್ಕೆ ನಾವು ಸದಾ ಕೃತಜ್ಞರು. ನಮ್ಮ ಒಳ್ಳೆಯದಕ್ಕಾಗಿ ನೀವು ಎಷ್ಟೋ ಕನಸುಗಳನ್ನು ಬದಿಗಿಟ್ಟು ನಮ್ಮ ಕನಸಿನ ಮನೆಯನ್ನು ಕಟ್ಟಿದಿರಿ, ತಾಳ್ಮೆಯಿಂದ ನಮ್ಮನ್ನು ಬೆಳೆಸಿದಿರಿ. ೨೫ ವರ್ಷಗಳ ದಾಂಪತ್ಯ, ೩೦ ವರ್ಷಗಳ ಪ್ರೀತಿ—ನಿಮ್ಮ ಬಗ್ಗೆ ನೀವೇ ಹೆಮ್ಮೆ ಪಡಿ, ನೂರು ವರ್ಷ ಸುಖವಾಗಿ ಬಾಳಿ.",
     signedKn: "ನಿಮ್ಮ ಪ್ರೀತಿಯ ಮಕ್ಕಳು, ಲಿಖಿತ್ ಮತ್ತು ಸುರಭಿ",
-    signedEn: "With all our love, Brother & Surabhi",
+    signedEn: "With all our love, Likith & Surabhi",
     replayLabel: "Replay Our Story"
   }
 };
